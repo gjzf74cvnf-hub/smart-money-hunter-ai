@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08111f"><title>Smart Money Hunter AI</title>
+<style>
+:root{--bg:#08111f;--panel:#111e30;--muted:#91a4bd;--line:#24344a;--green:#35e0a1;--cyan:#62c8ff;--red:#ff7185}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#edf5ff;font:15px -apple-system,BlinkMacSystemFont,Segoe UI,sans-serif}
+header{padding:24px 18px 14px;background:linear-gradient(140deg,#102b3b,#0b1424)}
+h1{font-size:22px;margin:0 0 6px}small,.muted{color:var(--muted)}main{padding:15px;max-width:760px;margin:auto}
+.pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#163b37;color:var(--green);font-size:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.kpi{font-size:25px;font-weight:750;margin-top:8px}.label{font-size:12px;color:var(--muted)}
+h2{font-size:16px;margin:5px 0 12px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item{padding:12px 0;border-top:1px solid var(--line)}.score{color:var(--green);font-weight:700}
+button{background:#174d47;color:#eafff8;border:1px solid #277d6b;border-radius:12px;padding:11px 13px;font-weight:650}
+button.secondary{background:#152338;border-color:var(--line);color:#dce9f8}
+input{background:#081525;color:white;border:1px solid var(--line);padding:12px;border-radius:10px;width:100%;margin:7px 0}
+nav{position:sticky;bottom:0;background:#0b1626;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:12px 4px calc(12px + env(safe-area-inset-bottom))}
+nav a{color:#a9bad0;text-decoration:none;font-size:12px}nav a.active{color:var(--green)}
+.notice{font-size:12px;line-height:1.5;color:#f3d79a}.tag{font-size:11px;color:var(--cyan)}
+</style></head>
+<body>
+<header><div class="row"><div><h1>SMART MONEY HUNTER AI</h1><small>Akıllı cüzdan keşif terminali</small></div><span class="pill">SOLANA ÖNCELİKLİ</span></div></header>
+<main>
+<div class="card"><div class="row"><b>Radar durumu</b><span class="pill">Prototip / Demo</span></div><p class="notice">Bu ekran örnek verilerle çalışan arayüz prototipidir. Canlı GMGN veya Solana verisi bağlı değildir; gösterilen cüzdanlar ve performanslar gerçek değildir.</p></div>
+<div class="grid">
+<div class="card"><div class="label">İzlenen cüzdan</div><div class="kpi" id="walletCount">0</div></div>
+<div class="card"><div class="label">Yeni sinyal</div><div class="kpi" id="signalCount">0</div></div>
+<div class="card"><div class="label">Takip edilen ağ</div><div class="kpi" style="font-size:18px">Solana</div></div>
+<div class="card"><div class="label">Bildirim kuralı</div><div class="kpi" style="font-size:18px">1 veya 3+</div></div>
+</div>
+<section class="card"><div class="row"><h2>Akıllı cüzdan adayları</h2><span class="tag">ÖRNEK VERİ</span></div>
+<div class="item"><div class="row"><b>Wallet Alpha</b><span class="score">94 / 100</span></div><small>Örnek kazanma oranı %78 · 30 günlük gerçekleşmiş PnL +$8.420</small></div>
+<div class="item"><div class="row"><b>Wallet Beta</b><span class="score">89 / 100</span></div><small>Örnek kazanma oranı %73 · 30 günlük gerçekleşmiş PnL +$5.160</small></div>
+<div class="item"><div class="row"><b>Wallet Gamma</b><span class="score">85 / 100</span></div><small>Örnek kazanma oranı %69 · 30 günlük gerçekleşmiş PnL +$3.870</small></div>
+</section>
+<section class="card"><div class="row"><h2>Ortak alım sinyalleri</h2><span class="tag">ÖRNEK</span></div>
+<div class="item"><div class="row"><b>TOKEN-X</b><span class="pill">3 cüzdan aldı</span></div><small>Örnek sinyal · Aynı token için 15 dakika içinde 3 izlenen cüzdan alımı</small></div>
+<div class="item"><div class="row"><b>TOKEN-Y</b><span class="pill">Tekil güçlü cüzdan</span></div><small>Örnek sinyal · Yüksek puanlı cüzdanın ilk alımı</small></div>
+</section>
+<section class="card"><h2>Cüzdan ekle</h2><small>Solana cüzdan adresini izleme listene eklemek için prototip alanı.</small><input id="wallet" placeholder="Solana public wallet address"><button onclick="addWallet()">İzleme listesine ekle</button><p id="addResult" class="muted"></p></section>
+<section class="card"><h2>Bildirim tercihleri</h2><label><input type="checkbox" checked disabled style="width:auto"> Tek bir yüksek puanlı cüzdan alım yaptığında</label><br><label><input type="checkbox" checked disabled style="width:auto"> 3 veya daha fazla izlenen cüzdan aynı tokeni aldığında</label><p class="muted">Bildirimler bu prototipte gönderilmez; canlı sürümde sunucu ve push bildirimi gerekir.</p></section>
+<section class="card"><h2>Güvenli geliştirme notu</h2><p class="notice">Bu uygulama yalnızca herkese açık zincir verilerini okuyacak. Seed phrase, private key veya cüzdan imzası istemeyecek. Sinyaller yatırım tavsiyesi değildir; düşük likidite, honeypot, wash trading ve koordineli cüzdan riski ayrıca kontrol edilmelidir.</p></section>
+</main>
+<nav><a class="active" href="#">Radar</a><a href="#wallet">Cüzdanlar</a><a href="#signals">Sinyaller</a><a href="#settings">Ayarlar</a></nav>
+<script>
+function addWallet(){let v=document.getElementById('wallet').value.trim();let out=document.getElementById('addResult');if(v.length<32||v.length>48){out.textContent='Adres uzunluğu geçerli görünmüyor. Solana public address gir.';return;}out.textContent='Adres prototip listesine alındı. Canlı zincir doğrulaması henüz bağlı değil.';document.getElementById('wallet').value='';}
+</script></body></html>
